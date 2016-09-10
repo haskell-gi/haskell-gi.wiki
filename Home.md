@@ -2,3 +2,4 @@
 
 Here we collect information on how to use `haskell-gi`.
 * [Overloading in haskell-gi](https://github.com/haskell-gi/haskell-gi/wiki/Overloading)
+* [Using Cairo with haskell-gi](https://github.com/haskell-gi/haskell-gi/wiki/Using-Cairo-with-haskell-gi-generated-bindings)
