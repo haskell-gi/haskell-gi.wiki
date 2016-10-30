@@ -5,6 +5,17 @@
 button <- new Button [#label := "Hi""]
 on button #clicked Gtk.mainQuit
 ```
+
+There is a simple rule for determining which overloaded labels exist: for any method (`widgetDoSomething`, for example) there is an associated overloaded label `#doSomething`. So
+```haskell
+widgetDoSomething w arg1 arg2 ...
+```
+becomes
+```haskell
+#doSomething w arg1 arg2 ...
+```
+Similarly for signals, and attributes, you just need to remove the object prefix.
+
 All the types are checked at compile time: for example it is not possible to construct a read-only property
 ```haskell
 m <- new MessageDialog [#messageArea := undefined]
