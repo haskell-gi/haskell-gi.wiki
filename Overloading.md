@@ -6,7 +6,7 @@ button <- new Button [#label := "Hi""]
 on button #clicked Gtk.mainQuit
 ```
 
-There is a simple rule for determining which overloaded labels exist: for any method (`widgetDoSomething`, for example) there is an associated overloaded label `#doSomething`. So
+There is a simple rule for determining which overloaded labels exist: for any method ― `widgetDoSomething`, for example ― there is an associated overloaded label `#doSomething`. So
 ```haskell
 widgetDoSomething w arg1 arg2 ...
 ```
