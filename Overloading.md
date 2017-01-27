@@ -2,7 +2,7 @@
 
 `haskell-gi` has extensive support for overloading (this works best together with the `OverloadedLabels` extension in GHC 8.0), so code like the following works:
 ```haskell
-button <- new Button [#label := "Hi""]
+button <- new Button [#label := "Hi"]
 on button #clicked Gtk.mainQuit
 ```
 
