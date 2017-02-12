@@ -44,7 +44,7 @@ One slightly tricky point in this whole business concerns how to write your own 
 f :: IsWidget w => w -> IO ()
 f w = set w [#tooltipText := "Test"]
 ```
-fails to compile with a scary error message. The reason is that we are declaring that the type `w` to satisfy the `IsWidget` constraint, and in addition to have a property `tooltipText` of type compatible with `"Test"` (which is, by itself, overloaded if one uses `OverloadedStrings`). Neither of these properties implies the other, as far as the Haskell type system is concerned.
+fails to compile with a scary error message. The reason is that we are requiring that the type `w` satisfies the `IsWidget` constraint, and in addition to have a property `tooltipText` of type compatible with `"Test"` (which is, by itself, overloaded if one uses `OverloadedStrings`). Neither of these properties implies the other, as far as the Haskell type system is concerned.
 
 This is easily solved. One can either specialize the argument to `Gtk.Widget`, and then set the property
 ```haskell
