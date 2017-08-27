@@ -61,3 +61,58 @@ f :: AttrSetC info obj "tooltipText" v => obj -> v -> IO ()
 f w v = set w [#tooltipText := v]
 ```
 Notice that the type for values of the property `tooltipText` may differ for different objects, so we need to make the function parametric. For example, the relevant type may be `Text`, as in the Gtk+ bindings, indicating the text to show for some widget. But, conceivably, for some other type in some other library it may be a `Bool`, indicating whether to show the property. The design of overloaded attributes in `haskell-gi` is such that no assumptions on the type of an attribute are made until the attribute is associated with a specific type by `new`/`set`/`get`/`clear` (this is good, since things like `#child` may mean very different things for different parent types), so this forces parametricity on us.
+
+## Disabling overloading
+
+Using overloading can slow down your build times, in that case you might want to disable overloading when building haskell-gi packages. If using stack, here is a minimal `stack.yaml` file (as of LTS-9.2) that will get you started:
+
+```yaml
+resolver: lts-9.2
+packages:
+  - . 
+extra-deps:
+  - gi-atk-2.0.14
+  - gi-cairo-1.0.14
+  - gi-gdk-3.0.14
+  - gi-gdkpixbuf-2.0.14
+  - gi-gio-2.0.14
+  - gi-glib-2.0.14
+  - gi-gobject-2.0.15
+  - gi-gtk-3.0.17
+  - gi-gtk-hs-0.3.5.0
+  - gi-pango-1.0.15
+  - haskell-gi-overloading-0.0
+extra-package-dbs: []
+flags:
+  gi-atk:
+    enable-overloading: false
+  gi-cairo:
+    enable-overloading: false
+  gi-gdk:
+    enable-overloading: false
+  gi-gdkpixbuf:
+    enable-overloading: false
+  gi-gio:
+    enable-overloading: false
+  gi-glib:
+    enable-overloading: false
+  gi-gobject:
+    enable-overloading: false
+  gi-gtk:
+    enable-overloading: false
+  gi-gtk-hs:
+    enable-overloading: false
+  gi-pango:
+    enable-overloading: false
+```
+
+Then, in `.cabal` file in the `build-depends` put `haskell-gi-overloading ==0.0.*`, for example:
+
+```
+  build-depends:
+      base
+    , gi-gio
+    , gi-gtk
+    , haskell-gi-base
+    , haskell-gi-overloading ==0.0.*
+```
