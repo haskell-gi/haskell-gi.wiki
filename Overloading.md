@@ -64,10 +64,18 @@ Notice that the type for values of the property `tooltipText` may differ for dif
 
 ## Disabling overloading
 
-Using overloading can slow down your build times, in that case you might want to disable overloading when building haskell-gi packages. If using stack, here is a minimal `stack.yaml` file (as of LTS-9.2) that will get you started:
+Using overloading can slow down your build times, in that case you might want to disable overloading when building haskell-gi packages.
+
+### `haskell-gi-0.21.0` or newer
+
+If using `haskell-gi` version `0.21.0` or newer,  just add a `build-depends: haskell-gi-overloading == 0.0.*` to the `cabal` file of your project.
+
+### Versions of `haskell-gi` older than `0.21.0`
+
+Before `haskell-gi-0.21.0` things were a little more complicated. One would need the following `stack.yaml`
 
 ```yaml
-resolver: lts-9.2
+resolver: lts-9.3
 packages:
   - . 
 extra-deps:
@@ -106,7 +114,7 @@ flags:
     enable-overloading: false
 ```
 
-Then, in `.cabal` file in the `build-depends` put `haskell-gi-overloading ==0.0.*`, for example:
+And then, in `.cabal` file in the `build-depends` put `haskell-gi-overloading == 0.0.*`, for example:
 
 ```
   build-depends:
@@ -114,5 +122,5 @@ Then, in `.cabal` file in the `build-depends` put `haskell-gi-overloading ==0.0.
     , gi-gio
     , gi-gtk
     , haskell-gi-base
-    , haskell-gi-overloading ==0.0.*
+    , haskell-gi-overloading == 0.0.*
 ```
