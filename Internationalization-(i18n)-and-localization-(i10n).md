@@ -35,7 +35,7 @@ In the src folder you can find a basic program that shows a window with a label
 and two buttons. All text should be in English. After doing 
 `stack build`, you can run it with `stack exec i18n`. You should see:
 
-![The example window in original English](img/i18n-none.png)
+![The example window in original English](/Nimmerwoner/haskell-gi/raw/master/examples/internationalization/img/i18n-none.png)
 
 All interface elements and their texts are actually defined in 
 `ui/i18n.ui`. These get loaded by the `loadWindow` function in 
@@ -99,7 +99,7 @@ domain set in the glade file. So for the Dutch example that is:
 
 Running `LANG=nl_NL.UTF-8 stack exec i18n` should now look like this:
 
-![The program now with Dutch texts](img/i18n-nl.png)
+![The program now with Dutch texts](/Nimmerwoner/haskell-gi/raw/master/examples/internationalization/img/i18n-nl.png)
 
 Adding more languages is done by copying the i18n.pot to <language_code>.po, 
 translating the strings in there, compiling it with msgfmt, and copying the file
