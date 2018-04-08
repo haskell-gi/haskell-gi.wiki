@@ -9,4 +9,4 @@ renderWithContext ct r = withManagedPtr ct $ \p ->
 runReaderT (runRender r) (Cairo (castPtr p))
 ```
 
-See https://github.com/haskell-gi/haskell-gi/blob/master/examples/Cairo.hs for a usage example.
+See https://github.com/haskell-gi/haskell-gi/blob/master/examples/advanced/Cairo.hs for a usage example.
