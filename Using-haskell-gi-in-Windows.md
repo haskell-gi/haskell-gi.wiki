@@ -4,6 +4,8 @@ To do so, first install
 + [MSYS2](https://msys2.github.io/), and
 + [The Haskell Platform](https://www.haskell.org/platform/prior.html), any version prior to `8.2.x`. For instance, to install the 64-bit version of `8.0.2-a` [click here](https://www.haskell.org/platform/download/8.0.2/HaskellPlatform-8.0.2-a-minimal-x86_64-setup.exe).
 
+(Note that if you already use `stack`, an easier alternative may be to use the bundled MSYS2 distribution included with `stack` on Windows; see [below](https://github.com/haskell-gi/haskell-gi/wiki/Using-haskell-gi-in-Windows#compiling-with-stacks-bundled-msys2-distribution) for details on this approach.)
+
 After installing these, open `cmd.exe` with administrator privileges (for instance, in Windows 10 this can be done by searching in the start menu for the command prompt `cmd`, right-clicking on the menu entry, and selecting "Run as administrator"). Then in this command prompt run the following commands to install the necessary libraries
 ```
 SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
@@ -89,6 +91,16 @@ stack exec --resolver lts-9.21 --package gi-gtk ghc Main.hs
 Main.exe
 ```
 (Make sure to pick a resolver that does not use `8.2.x` versions of `ghc`, since these are buggy, and cannot compile `haskell-gi` generated bindings.)
+
+#### Compiling with stack's bundled MSYS2 distribution
+
+Another approach is to use the bundled MSYS2 distribution which comes with `stack` on Windows. If you decide to use this approach, launch the bundled MSYS2 using `stack exec mintty`; then select the appropriate prompt (usually one of the MinGW prompts), and run the following commands: (replacing `[64 or 32]` with the appropriate number)
+```
+export XDG_DATA_DIRS=/mingw[64 or 32]/share
+
+stack exec --resolver lts-9.21 --package gi-gtk ghc Main.hs
+```
+If using this approach, make sure to first run the `pacman` installation command from the top of the article.
 
 ## How to contribute to this guide
 
