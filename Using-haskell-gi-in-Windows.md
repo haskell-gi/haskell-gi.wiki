@@ -97,6 +97,7 @@ Main.exe
 Another approach is to use the bundled MSYS2 distribution which comes with `stack` on Windows. If you decide to use this approach, launch the bundled MSYS2 using `stack exec mintty`; then select the appropriate prompt (usually one of the MinGW prompts), and run the following commands: (replacing `[64 or 32]` with the appropriate number)
 ```
 export XDG_DATA_DIRS=/mingw[64 or 32]/share
+export PKG_CONFIG_PATH=/lib/pkgconfig
 
 stack exec --resolver lts-9.21 --package gi-gtk ghc Main.hs
 ```
