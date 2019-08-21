@@ -34,6 +34,8 @@ C:\Users\IEUser> copy C:\msys64\mingw64\bin\zlib1.dll C:\Users\IEUser\AppData\Lo
 ```
 (Note that the destination directory will only exist after `stack` downloads `ghc-8.0.2` for the first time.)
 
+More details see issue [#3154](https://github.com/commercialhaskell/stack/issues/3154)
+
 ## Compiling a simple `Hello World` example
 
 Here is a simple example. Save the following code into `Main.hs`:
