@@ -12,7 +12,7 @@ SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
 SET PKG_CONFIG_PATH=C:\msys64\mingw64\lib\pkgconfig
 SET XDG_DATA_DIRS=C:\msys64\mingw64\share
 
-pacman -S -q --noconfirm mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w64-x86_64-gobject-introspection mingw64/mingw-w64-x86_64-gtksourceview3 mingw64/mingw-w64-x86_64-webkitgtk3
+pacman -S -q --noconfirm mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w64-x86_64-gobject-introspection mingw64/mingw-w64-x86_64-gtksourceview3
 ```
 
 After doing this you should have a working development environment, in which `cabal` et al will work normally (a simple example will be described explicitly below). For example, the [Cairo clock](https://github.com/haskell-gi/haskell-gi/blob/master/examples/advanced/Cairo.hs) and [WebKit example](https://github.com/haskell-gi/haskell-gi/blob/master/examples/advanced/SimpleBrowser.hs)s included with `haskell-gi` look like this in Windows 10:
