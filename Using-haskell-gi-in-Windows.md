@@ -23,7 +23,7 @@ It is also possible to generate Windows installers for `haskell-gi` programs pac
 
 ## A workaround for `stack`
 
-If you are using [`stack`](https://docs.haskellstack.org/en/stable/README/) you might encounter an error, when using the instructions below, saying that `inflateValidate` cannot be resolved when loading `libpng16-16.dll` or `cairo_gobject_context_get_type cannot be resolved when loading `libcairo-gobject-2.dll`. To fix this, copy `zlib1.dll` from `C:\msys64\mingw64\bin` to the directory where stack keeps its copy of `ghc-8.0.2`. This can be found by running `stack path --programs`. For instance, if one has
+If you are using [`stack`](https://docs.haskellstack.org/en/stable/README/) you might encounter an error, when using the instructions below, saying that `inflateValidate` cannot be resolved when loading `libpng16-16.dll` or ``cairo_gobject_context_get_type cannot be resolved when loading `libcairo-gobject-2.dll` ``. To fix this, copy `zlib1.dll` from `C:\msys64\mingw64\bin` to the directory where stack keeps its copy of `ghc-8.0.2`. This can be found by running `stack path --programs`. For instance, if one has
 ```
 C:\Users\IEUser> stack path --programs
 C:\Users\IEUser\AppData\Local\Programs\stack\x86_64-windows
