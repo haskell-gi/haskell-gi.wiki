@@ -36,6 +36,6 @@ Abort trap: 6
 
 This problem is due to some extra checks done in recent versions of MacOS, and is discussed in [issue #243](https://github.com/haskell-gi/haskell-gi/issues/243). A workaround is to pass the flag `-fno-ghci-sandbox` to ghci, which can be conveniently done by adding to `.ghci` the following:
 ```
-:cmd pure $ if http://System.Info.os == "darwin" then ":set -fno-ghci-sandbox" else ""
+:cmd pure $ if System.Info.os == "darwin" then ":set -fno-ghci-sandbox" else ""
 ```
 Thanks to @deech and @ArturGajowy for the tip!
