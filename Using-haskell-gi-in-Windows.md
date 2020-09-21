@@ -100,7 +100,8 @@ stack exec --resolver lts-9.21 --package gi-gtk ghc Main.hs
 If you are using [`stack`](https://docs.haskellstack.org/en/stable/README/), you might encounter one of the following errors when using the instructions above:
 
 - `inflateValidate` cannot be resolved when loading `libpng16-16.dll`
-- ``cairo_gobject_context_get_type cannot be resolved when loading `libcairo-gobject-2.dll` ``.
+- ``cairo_gobject_context_get_type cannot be resolved when loading `libcairo-gobject-2.dll` ``
+- `Could not resolve symbol "cairo_gobject_context_get_type" in namespace "cairo-1.0"`
 
 To fix these errors, launch the bundled MSYS2 as above using `stack exec mintty`, and then copy `zlib1.dll` from `/mingw64/bin/zlib1.dll` to the directory where stack keeps its copy of GHC. This can be found by running `stack path --programs`. For instance, if one is using `ghc-8.0.2` and has
 
