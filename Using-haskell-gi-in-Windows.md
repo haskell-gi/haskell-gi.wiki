@@ -11,7 +11,7 @@ SET PATH=C:\ghcup\msys64\mingw64\bin;C:\ghcup\msys64\usr\bin;%PATH%
 SET PKG_CONFIG_PATH=C:\ghcup\msys64\mingw64\lib\pkgconfig
 SET XDG_DATA_DIRS=C:\ghcup\msys64\mingw64\share
 
-pacman -S -q --noconfirm mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w64-x86_64-gobject-introspection mingw64/mingw-w64-x86_64-gtksourceview5 mingw64/mingw-w64-x86_64-gtk4
+pacman -S -q --noconfirm git mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w64-x86_64-gobject-introspection mingw64/mingw-w64-x86_64-gtksourceview5 mingw64/mingw-w64-x86_64-gtk4
 
 ghcup install cabal
 ghcup install ghc
