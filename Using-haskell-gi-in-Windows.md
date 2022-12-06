@@ -16,6 +16,8 @@ pacman -S -q --noconfirm git mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w
 ghcup install cabal
 ghcup install ghc
 ```
+It is probably a good idea to make sure that you are using the latest versions of `cabal` and `ghc`, use `ghcup list` to see available versions and `ghcup set` for setting a version as the default one. 
+
 
 After doing this you should have a working development environment, in which `cabal` et al will work normally. To compile projects, start `cmd.exe` again (without administrator privileges), and set the environment variables above before compiling projects:
 ```
