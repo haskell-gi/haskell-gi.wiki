@@ -21,9 +21,9 @@ It is probably a good idea to make sure that you are using the latest versions o
 
 After doing this you should have a working development environment, in which `cabal` et al will work normally. To compile projects, start `cmd.exe` again (without administrator privileges), and set the environment variables above before compiling projects:
 ```
-SET PATH=C:\msys64\mingw64\bin;C:\msys64\usr\bin;%PATH%
-SET PKG_CONFIG_PATH=C:\msys64\mingw64\lib\pkgconfig
-SET XDG_DATA_DIRS=C:\msys64\mingw64\share
+SET PATH=C:\ghcup\msys64\mingw64\bin;C:\ghcup\msys64\usr\bin;%PATH%
+SET PKG_CONFIG_PATH=C:\ghcup\msys64\mingw64\lib\pkgconfig
+SET XDG_DATA_DIRS=C:\ghcup\msys64\mingw64\share
 
 cabal build your_project
 ```
