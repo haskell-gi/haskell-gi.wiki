@@ -32,6 +32,8 @@ SET XDG_DATA_DIRS=C:\ghcup\msys64\mingw64\share
 cabal build your_project
 ```
 
+It might be possible to use the Powershell instead of `cmd.exe` by setting the environmental variables as described in https://github.com/haskell-gi/haskell-gi/issues/416 .
+
 ## How to contribute to this guide
 
 These instructions are definitely not perfect, so if you are a Windows user and think that any part of this guide can be improved, please go ahead and do so! Thanks to Jacek Podkanski for input on the previous version of this guide.
