@@ -12,10 +12,14 @@ SET PKG_CONFIG_PATH=C:\ghcup\msys64\mingw64\lib\pkgconfig
 SET XDG_DATA_DIRS=C:\ghcup\msys64\mingw64\share
 
 pacman -S -q --noconfirm git mingw64/mingw-w64-x86_64-pkg-config mingw64/mingw-w64-x86_64-gobject-introspection mingw64/mingw-w64-x86_64-gtksourceview5 mingw64/mingw-w64-x86_64-gtk4 mingw64/mingw-w64-x86_64-atk
+```
 
+The GHcup installer should also install cabal and ghc. If for some reason it doesn't in `cmd.exe` without administrator priviledges you can run:
+````
 ghcup install cabal
 ghcup install ghc
-```
+````
+
 It is probably a good idea to make sure that you are using the latest versions of `cabal` and `ghc`, use `ghcup list` to see available versions and `ghcup set` for setting a version as the default one. 
 
 
