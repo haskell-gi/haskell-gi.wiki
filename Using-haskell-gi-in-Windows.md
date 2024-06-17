@@ -35,11 +35,11 @@ cabal build your_project
 It might be possible to use the Powershell instead of `cmd.exe` by setting the environmental variables as described in https://github.com/haskell-gi/haskell-gi/issues/416 .
 
 Powershell examples:
-
+```
 $env:PATH += ";C:\ghcup\msys64\mingw64\bin;C:\ghcup\msys64\usr\bin;%PATH%"
 $env:PKG_CONFIG_PATH ="C:\ghcup\msys64\mingw64\lib\pkgconfig"
 $env:XDG_DATA_DIRS="C:\ghcup\msys64\mingw64\share"
-
+```
 You kind of have to set the environment variables in a terminal, putting them into "Edit the system environment variables" wouldn't work
 
 ## How to contribute to this guide
