@@ -42,6 +42,17 @@ $env:XDG_DATA_DIRS="C:\ghcup\msys64\mingw64\share"
 ```
 You kind of have to set the environment variables in a terminal, putting them into "Edit the system environment variables" wouldn't work
 
+If you want the changes to your path to persist in Powershell `for the current user`:
+```
+[Environment]::SetEnvironmentVariable("PKG_CONFIG_PATH", "C:\ghcup\msys64\mingw64\lib\pkgconfig", "User")
+[Environment]::SetEnvironmentVariable("XDG_DATA_DIRS", "C:\ghcup\msys64\mingw64\share", "User")
+[Environment]::SetEnvironmentVariable("PATH", "$env:PATH;C:\ghcup\msys64\mingw64\bin;C:\ghcup\msys64\usr\bin", "User")
+```
+You need to restart your Powershell to apply the changes
+
+Other methods from the [official documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.5#create-persistent-environment-variables-in-windows)
+```
+
 ## How to contribute to this guide
 
 These instructions are definitely not perfect, so if you are a Windows user and think that any part of this guide can be improved, please go ahead and do so! Thanks to Jacek Podkanski for input on the previous version of this guide.
