@@ -1,28 +1,5 @@
 There are a couple of important things to keep in mind when using threads in a program using `haskell-gi` generated bindings, and more specifically `gi-gtk`.
 
-### `Gdk` and `Gtk+` are not multi-thread safe
-
-As described in the [GDK documentation](https://developer.gnome.org/gdk3/stable/gdk3-Threads.html#gdk3-Threads.description) the `GDK` library (and by extension `Gtk+`) is not multi-thread safe, but there is an easy workaround.
-
-If you want to schedule a GUI operation from a thread which is not the main one, you can use [threadsAddIdle](https://hackage.haskell.org/package/gi-gdk-3.0.11/docs/GI-Gdk-Functions.html#v:threadsAddIdle) as follows
-```haskell
-import Control.Monad (void)
-
-import qualified GI.Gdk as Gdk
-import qualified GI.GLib as GLib
-
-updateGUI :: IO ()
-updateGUI = putStrLn "Running in the main thread"
-
-inSomeThread :: IO ()
-inSomeThread = void $
-  Gdk.threadsAddIdle GLib.PRIORITY_DEFAULT $ do
-    updateGUI
-    -- Remove the source from the main loop, so this is not invoked
-    -- again.
-    return False
-```
-
 ### Make sure you link against the threaded runtime
 
 It is often convenient to fork a thread in response to some event, in order to perform some expensive computation without blocking the UI. Something like the following, for example:
@@ -67,4 +44,26 @@ or if you are using `cabal`, make sure that the following line is present in you
 ```
 executable forkIO
    ghc-options: -threaded
+```
+
+### `Gdk` and `Gtk+` are not multi-thread safe
+
+As described in the [GDK documentation](https://developer.gnome.org/gdk3/stable/gdk3-Threads.html#gdk3-Threads.description) the `GDK` library (and by extension `Gtk+`) is not multi-thread safe, but there is an easy workaround.
+
+If you want to schedule a GUI operation from a thread which is not the main one, you can use [GLib.idleAdd](https://hackage.haskell.org/package/gi-glib/docs/GI-GLib-Functions.html#v:idleAdd) as follows
+```haskell
+import Control.Monad (void)
+
+import qualified GI.GLib as GLib
+
+updateGUI :: IO ()
+updateGUI = putStrLn "Running in the main thread"
+
+inSomeThread :: IO ()
+inSomeThread = void $
+  GLib.idleAdd GLib.PRIORITY_DEFAULT $ do
+    updateGUI
+    -- Remove the source from the main loop, so this is not invoked
+    -- again.
+    return False
 ```
