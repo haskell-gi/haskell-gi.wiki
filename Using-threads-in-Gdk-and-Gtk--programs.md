@@ -61,7 +61,7 @@ updateGUI = putStrLn "Running in the main thread"
 
 inSomeThread :: IO ()
 inSomeThread = void $
-  GLib.idleAdd GLib.PRIORITY_DEFAULT $ do
+  GLib.idleAdd GLib.PRIORITY_DEFAULT_IDLE $ do
     updateGUI
     -- Remove the source from the main loop, so this is not invoked
     -- again.
